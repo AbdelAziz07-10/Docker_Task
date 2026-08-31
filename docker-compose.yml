@@ -1,0 +1,40 @@
+services:
+
+  mysql:
+    build:
+      context: ./mysql
+
+    container_name: mysql-db
+
+    env_file:
+      - .env
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    restart: unless-stopped
+
+
+  flask-app:
+    build:
+      context: ./app
+
+    container_name: flask-app
+
+    env_file:
+      - .env
+
+    ports:
+      - "8000:5000"
+
+    depends_on:
+      - mysql
+
+    restart: unless-stopped
+
+
+volumes:
+  mysql_data:
